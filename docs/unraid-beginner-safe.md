@@ -68,7 +68,7 @@ Choose one option:
 1. Start the container.
 2. Open `http://<unraid-ip>:3000`.
 3. Complete the initial admin setup.
-4. In Open WebUI, verify Ollama from `Settings` -> `Connections`.
+4. In Open WebUI, open `Admin Settings` -> `Connections` -> `Ollama` and verify the endpoint.
 5. Confirm models load in the model selector.
 
 ## 4. Persistent volume notes
@@ -123,9 +123,10 @@ Fixes:
 - Ensure subpath routing is consistent:
   - either strip `/openwebui` before forwarding to Open WebUI, or
   - rewrite `/openwebui/...` to `/...` upstream.
-- Set `WEBUI_URL` to the external URL when using a proxy, for example:
+- Set `WEBUI_URL` to the external URL when using a proxy, without a trailing slash, for example:
   - `WEBUI_URL=https://example.com/openwebui`
-- If subpath behavior is still unstable, use a dedicated subdomain instead (for example `https://ai.example.com`).
+- If subpath behavior is still unstable, use a dedicated subdomain instead (for example `https://ai.example.com`) and set `WEBUI_URL` without a trailing slash, for example:
+  - `WEBUI_URL=https://ai.example.com`
 
 ### Data disappeared after update/redeploy
 

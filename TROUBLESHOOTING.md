@@ -43,7 +43,7 @@ Symptoms can include missing static assets (`404`), login loops, or broken strea
 
 - Ensure your proxy forwards WebSocket upgrade headers.
 - Ensure subpath routing is consistent (strip or rewrite the prefix before forwarding to Open WebUI).
-- Set `WEBUI_URL` to your external URL when running behind a proxy, for example `https://example.com/openwebui`.
+- Set `WEBUI_URL` to your external URL when running behind a proxy, for example `https://example.com/openwebui` (omit any trailing slash; do not use `https://example.com/openwebui/`).
 - If subpath routing remains unstable, prefer a subdomain deployment such as `https://ai.example.com`.
 
 ### Persistent Volume Issues
